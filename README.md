@@ -1,100 +1,99 @@
 # Students API
 
-A simple FastAPI project for managing students.
+A REST API for basic student-record management, built with **FastAPI** and **MySQL**. It exposes CRUD endpoints and provides interactive API documentation through Swagger UI.
 
-![Project image](images/image.png)
+## Preview
 
-## API overview
-This API provides basic CRUD operations for student records using FastAPI and MySQL.
+![Students API project preview](./images/image.png)
 
-### Available endpoints
-- GET /students: Retrieve all students
-- POST /students: Create a new student
-- PUT /students: Update an existing student
-- DELETE /students: Delete a student by ID
-- GET /: Redirects to the API documentation
+## Features
 
-## Request details
+- Retrieve all students.
+- Create a student record.
+- Update a student record by ID.
+- Delete a student record by ID.
+- Validate request payloads with Pydantic models.
+- Read database connection settings from environment variables.
+- Interactive API documentation at `/docs`.
 
-### GET /students
-Retrieves all students from the database.
+## Tech Stack
 
-Request:
-- No body required
+- Python
+- FastAPI
+- Pydantic
+- MySQL Connector/Python
+- python-dotenv
+- Uvicorn
 
-Response example:
-```json
-[
-  {
-    "id": 1,
-    "name": "Abdalrhman",
-    "age": 20,
-    "grade": 9.57
-  }
-]
-```
+## API Endpoints
 
-### POST /students
-Creates a new student record.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/students` | List student records |
+| POST | `/students` | Create a student |
+| PUT | `/students` | Update a student using the ID in the request body |
+| DELETE | `/students` | Delete a student using the ID in the request body |
+| GET | `/docs` | Swagger UI documentation |
 
-Request body:
+### Example request body
+
 ```json
 {
-  "id": 2,
-  "name": "Adel",
-  "age": 20,
-  "grade": 9.55
+  "id": 1,
+  "name": "Alex",
+  "age": 18,
+  "grade": 90.5
 }
 ```
 
-Response example:
-```json
-{
-  "message": "Student Created"
-}
-```
+## Run Locally
 
-### PUT /students
-Updates an existing student record using the provided ID.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Abdalrahman7401/studens-api-pyfastapi.git
+   cd studens-api-pyfastapi
+   ```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv .venv
+   ```
+   On Windows:
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+   On macOS/Linux:
+   ```bash
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Create a local `.env` file with the database settings expected by the application:
+   ```env
+   host=localhost
+   user=your_mysql_user
+   password=your_mysql_password
+   database=your_database_name
+   ```
+5. Ensure your MySQL database contains a `students` table with compatible `id`, `name`, `age`, and `grade` columns.
+6. Start the API:
+   ```bash
+   uvicorn main:app --reload
+   ```
+7. Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-Request body:
-```json
-{
-  "id": 2,
-  "name": "Karim",
-  "age": 21,
-  "grade": 9.53
-}
-```
+## Configuration
 
-Response example:
-```json
-{
-  "message": "Student Updated"
-}
-```
+Do not commit real database credentials. Keep `.env` local and add it to `.gitignore`. The current application reads the lowercase environment variables `host`, `user`, `password`, and `database`.
 
-### DELETE /students
-Deletes a student from the database using the student ID.
+## Current Limitations
 
-Request body:
-```json
-{
-  "id": 1
-}
-```
+- The API currently uses wildcard CORS settings.
+- Database connections and cursors should be managed with guaranteed cleanup.
+- The update and delete routes accept IDs in request bodies rather than URL path parameters.
+- Authentication, authorization, pagination, and automated tests are not currently documented as implemented.
 
-Response example:
-```json
-{
-  "message": "Student Deleted"
-}
-```
+## Related Project
 
-## Run locally
-1. Install localy: `git clone "https://github.com/Abdalrahman7401/studens-api-pyfastapi"`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Start the server: `uvicorn main:app --reload`
-4. Open the documentation at: `http://127.0.0.1:8000/docs`
-
-
+The [Student Management System frontend](https://github.com/Abdalrahman7401/student-mangement-system) consumes this API.
